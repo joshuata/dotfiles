@@ -9,6 +9,7 @@
   home.packages = with pkgs; [
     cmake
     cachix
+    ccache
     ddrescue
     jdk
     python3

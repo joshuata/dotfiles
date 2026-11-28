@@ -23,10 +23,10 @@ in
   home.sessionVariables.SSH_AUTH_SOCK = agentSock;
 
   # Sign commits with the SSH key held in the 1Password app.
-  programs.git.settings = lib.mkIf (signingKey != null) {
-    user.signingkey = signingKey;
-    gpg.format = "ssh";
-    "gpg \"ssh\"".program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign";
-    commit.gpgsign = "true";
-  };
+  # programs.git.settings = lib.mkIf (signingKey != null) {
+  #   user.signingkey = signingKey;
+  #   gpg.format = "ssh";
+  #   "gpg \"ssh\"".program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign";
+  #   commit.gpgsign = "true";
+  # };
 }
