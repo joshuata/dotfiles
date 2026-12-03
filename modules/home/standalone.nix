@@ -1,7 +1,10 @@
 { pkgs, ... }:
 
 {
-  imports = [ ../shared/nix.nix ];
+  imports = [
+    ../shared/nix.nix
+    ../shared/mise-overlay.nix
+  ];
 
   nix.package = pkgs.nix;
 }

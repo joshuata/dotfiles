@@ -6,5 +6,7 @@
     nixfmt
     niv
     nixd
+    nix-update
+    nixpkgs-review
   ];
 }
