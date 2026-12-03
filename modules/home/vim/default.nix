@@ -5,7 +5,7 @@
     vim = {
       enable = true;
       defaultEditor = true;
-      packageConfigurable = pkgs.vim-full.override { guiSupport = "none"; };
+      packageConfigurable = pkgs.vim;
       extraConfig = builtins.readFile ./baseinit.vim;
       plugins = with pkgs.vimPlugins; [
         YankRing-vim
