@@ -75,6 +75,24 @@ in
       enable = true;
       user = config.system.primaryUser;
       autoMigrate = true;
+      # These run `brew shellenv` in /etc/zshrc etc., which prepends Homebrew to
+      # PATH ahead of Nix. Homebrew is added to systemPath below instead.
+      enableBashIntegration = false;
+      enableFishIntegration = false;
+      enableZshIntegration = false;
+    };
+
+    # After the Nix profiles (default order 1000), before /usr/bin (1200), so
+    # Nix wins over Homebrew and Homebrew wins over Apple's tools. launchd.nix
+    # reuses systemPath, so GUI apps get the same order.
+    environment.systemPath = lib.mkOrder 1100 [
+      "${config.homebrew.prefix}/bin:${config.homebrew.prefix}/sbin"
+    ];
+    # The rest of what `brew shellenv` exported.
+    environment.variables = {
+      HOMEBREW_PREFIX = config.homebrew.prefix;
+      HOMEBREW_CELLAR = "${config.homebrew.prefix}/Cellar";
+      HOMEBREW_REPOSITORY = config.homebrew.prefix;
     };
 
     homebrew = {
