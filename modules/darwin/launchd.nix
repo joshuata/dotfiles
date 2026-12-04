@@ -13,7 +13,10 @@ let
   path =
     lib.replaceStrings
       [ "$HOME" "$USER" ]
-      [ config.users.users.${user}.home user ]
+      [
+        config.users.users.${user}.home
+        user
+      ]
       config.environment.systemPath;
 in
 {

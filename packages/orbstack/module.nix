@@ -42,15 +42,17 @@ in
       (lib.hm.assertions.assertPlatform "programs.orbstack" pkgs lib.platforms.darwin)
     ];
 
-    home.packages = [ cfg.package ];
+    home = {
+      packages = [ cfg.package ];
 
-    home.sessionVariables = lib.mkIf (cfg.dockerConfigDir != defaultDockerConfigDir) {
-      DOCKER_CONFIG = cfg.dockerConfigDir;
+      sessionVariables = lib.mkIf (cfg.dockerConfigDir != defaultDockerConfigDir) {
+        DOCKER_CONFIG = cfg.dockerConfigDir;
+      };
+
+      file = lib.genAttrs (map (p: "${cfg.dockerConfigDir}/cli-plugins/${p}") plugins) (path: {
+        source = "${cfg.package}/bin/${baseNameOf path}";
+      });
     };
-
-    home.file = lib.genAttrs (map (p: "${cfg.dockerConfigDir}/cli-plugins/${p}") plugins) (path: {
-      source = "${cfg.package}/bin/${baseNameOf path}";
-    });
 
     # Defines the `orb` host. Only takes effect when programs.ssh is enabled;
     # ordered last so the user's own includes can override it.

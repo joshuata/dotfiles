@@ -27,6 +27,7 @@
     nss.tools
     rsync
     zstd
+    ffmpeg
   ];
 
 }

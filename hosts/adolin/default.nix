@@ -5,20 +5,24 @@
     ../../profiles/dev.nix
   ];
 
-  home.packages = with pkgs; [
-    uv
-    ddrescue
-    ncdu
-    iotop
-    progress
-    ffmpeg
-  ];
+  nixpkgs.config.allowUnfree = true;
 
-  home.sessionVariables = {
-    EDITOR = "vim";
+  home = {
+    packages = with pkgs; [
+      uv
+      ddrescue
+      ncdu
+      iotop
+      progress
+      ffmpeg
+    ];
+
+    sessionVariables = {
+      EDITOR = "vim";
+    };
+
+    sessionPath = [
+      "$HOME/.nix-profile/bin"
+    ];
   };
-
-  home.sessionPath = [
-    "$HOME/.nix-profile/bin"
-  ];
 }

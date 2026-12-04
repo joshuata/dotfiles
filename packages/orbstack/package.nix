@@ -19,7 +19,7 @@ let
     };
   };
   sources = lib.mapAttrs (
-    system:
+    _system:
     { arch, hash }:
     fetchurl {
       url = "https://cdn-updates.orbstack.dev/${arch}/OrbStack_v${

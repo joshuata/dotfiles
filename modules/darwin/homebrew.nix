@@ -53,12 +53,27 @@ in
   };
 
   config = lib.mkIf (cfg.importBrewfile != null) {
-    environment.systemPackages = with pkgs; [
-      mas
-      (callPackage ../../packages/mkbrewfile {
-        brewfile = lib.removePrefix "${inputs.self}/" (toString cfg.importBrewfile);
-      })
-    ];
+    environment = {
+      systemPackages = with pkgs; [
+        mas
+        (callPackage ../../packages/mkbrewfile {
+          brewfile = lib.removePrefix "${inputs.self}/" (toString cfg.importBrewfile);
+        })
+      ];
+
+      # After the Nix profiles (default order 1000), before /usr/bin (1200), so
+      # Nix wins over Homebrew and Homebrew wins over Apple's tools. launchd.nix
+      # reuses systemPath, so GUI apps get the same order.
+      systemPath = lib.mkOrder 1100 [
+        "${config.homebrew.prefix}/bin:${config.homebrew.prefix}/sbin"
+      ];
+      # The rest of what `brew shellenv` exported.
+      variables = {
+        HOMEBREW_PREFIX = config.homebrew.prefix;
+        HOMEBREW_CELLAR = "${config.homebrew.prefix}/Cellar";
+        HOMEBREW_REPOSITORY = config.homebrew.prefix;
+      };
+    };
 
     # mas >= 7 re-runs itself via /usr/bin/sudo to install App Store apps, which
     # can't prompt during `darwin-rebuild` (brew bundle installing masApps).
@@ -76,23 +91,10 @@ in
       user = config.system.primaryUser;
       autoMigrate = true;
       # These run `brew shellenv` in /etc/zshrc etc., which prepends Homebrew to
-      # PATH ahead of Nix. Homebrew is added to systemPath below instead.
+      # PATH ahead of Nix. Homebrew is added to systemPath above instead.
       enableBashIntegration = false;
       enableFishIntegration = false;
       enableZshIntegration = false;
-    };
-
-    # After the Nix profiles (default order 1000), before /usr/bin (1200), so
-    # Nix wins over Homebrew and Homebrew wins over Apple's tools. launchd.nix
-    # reuses systemPath, so GUI apps get the same order.
-    environment.systemPath = lib.mkOrder 1100 [
-      "${config.homebrew.prefix}/bin:${config.homebrew.prefix}/sbin"
-    ];
-    # The rest of what `brew shellenv` exported.
-    environment.variables = {
-      HOMEBREW_PREFIX = config.homebrew.prefix;
-      HOMEBREW_CELLAR = "${config.homebrew.prefix}/Cellar";
-      HOMEBREW_REPOSITORY = config.homebrew.prefix;
     };
 
     homebrew = {

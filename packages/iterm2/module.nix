@@ -95,15 +95,17 @@ in
   config = lib.mkIf cfg.enable (
     lib.mkMerge [
       {
-        programs.bash.initExtra = lib.mkIf cfg.enableBashIntegration ''
-          source ${shellIntegration.bash}
-        '';
-        programs.fish.interactiveShellInit = lib.mkIf cfg.enableFishIntegration ''
-          source ${shellIntegration.fish}
-        '';
-        programs.zsh.initContent = lib.mkIf cfg.enableZshIntegration ''
-          source ${shellIntegration.zsh}
-        '';
+        programs = {
+          bash.initExtra = lib.mkIf cfg.enableBashIntegration ''
+            source ${shellIntegration.bash}
+          '';
+          fish.interactiveShellInit = lib.mkIf cfg.enableFishIntegration ''
+            source ${shellIntegration.fish}
+          '';
+          zsh.initContent = lib.mkIf cfg.enableZshIntegration ''
+            source ${shellIntegration.zsh}
+          '';
+        };
       }
 
       # The app itself only exists on macOS; elsewhere (e.g. hosts reached over

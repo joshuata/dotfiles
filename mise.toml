@@ -1,0 +1,9 @@
+[tools]
+hk = { version = "latest", workflow = "release.yml" }
+shellcheck = "latest"
+
+[env]
+HK_MISE = "1"
+
+[tasks.pre-commit]
+run = "hk run pre-commit"

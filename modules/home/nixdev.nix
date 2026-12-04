@@ -3,6 +3,8 @@
 {
   home.packages = with pkgs; [
     attic-client
+    deadnix
+    statix
     nil
     nixfmt
     niv

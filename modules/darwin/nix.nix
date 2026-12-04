@@ -8,22 +8,24 @@
   nix = {
     package = pkgs.lixPackageSets.latest.lix;
 
-    settings.trusted-users = [
-      "root"
-      config.system.primaryUser
-      "@admin"
-    ];
+    settings = {
+      trusted-users = [
+        "root"
+        config.system.primaryUser
+        "@admin"
+      ];
+      extra-substituters = [
+        "https://cache.lix.systems"
+        "https://nix-community.cachix.org"
+      ];
+      extra-trusted-public-keys = [
+        "cache.lix.systems:aBnZUw8zA7H35Cz2RyKFVs3H4PlGTLawyY5KRbvJR8o="
+        "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+      ];
+    };
     # Flakes only: drops /nix/var/nix/profiles/per-user/root/channels from NIX_PATH.
     # nixpkgs=flake:nixpkgs is still added by nixpkgs.flake.setNixPath.
     channel.enable = false;
-    settings.extra-substituters = [
-      "https://cache.lix.systems"
-      "https://nix-community.cachix.org"
-    ];
-    settings.extra-trusted-public-keys = [
-      "cache.lix.systems:aBnZUw8zA7H35Cz2RyKFVs3H4PlGTLawyY5KRbvJR8o="
-      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-    ];
     gc.automatic = true;
 
     # NixOS VM registered as a remote builder, for building Linux configs

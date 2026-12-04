@@ -1,0 +1,24 @@
+amends "package://github.com/jdx/hk/releases/download/v2.11.1/hk@2.11.1#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.11.1/hk@2.11.1#/Builtins.pkl"
+
+// iTerm2 writes its prefs plist back into the repo; leave it alone.
+exclude = List("modules/home/iterm2/com.googlecode.iterm2.plist")
+
+// Shared by the implicit `check`, `fix` and `pre-commit` hooks.
+steps {
+    // Formatting
+    ["nixfmt"] = Builtins.nix_fmt
+    ["newlines"] = Builtins.newlines
+    ["trailing-whitespace"] = Builtins.trailing_whitespace
+
+    // Linting
+    ["deadnix"] = Builtins.deadnix
+    ["statix"] {
+        glob = "**/*.nix"
+        // statix takes one target per invocation
+        check = #"s=0; for f in {{ files }}; do statix check "$f" || s=1; done; exit $s"#
+        fix = #"for f in {{ files }}; do statix fix "$f"; done"#
+    }
+    ["shellcheck"] = Builtins.shellcheck
+    ["check-merge-conflict"] = Builtins.check_merge_conflict
+}
