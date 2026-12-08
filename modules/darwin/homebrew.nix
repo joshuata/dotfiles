@@ -109,7 +109,7 @@ in
         # searches, so bundle would `brew install mas` behind our back.
         autoUpdate = false;
         upgrade = true;
-        cleanup = "uninstall";
+        # cleanup = "uninstall";
       };
     };
 

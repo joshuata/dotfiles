@@ -28,7 +28,7 @@
   };
 
   # Nix tools built against Lix instead of upstream Nix. Overrides `prev`
-  # directly: lixPackageSets builds its nixpkgs-review/nix-fast-build/colmena
+  # directly: lixPackageSets builds its nixpkgs-review/nix-direnv/nix-fast-build/colmena
   # from the top-level (final) attrs, so inheriting them back would recurse.
   nixpkgs.overlays = [
     (
@@ -39,6 +39,7 @@
       {
         inherit (lixSet) nix-eval-jobs;
         nixpkgs-review = prev.nixpkgs-review.override { nix = lixSet.lix; };
+        nix-direnv = prev.nix-direnv.override { nix = lixSet.lix; };
         nix-fast-build = prev.nix-fast-build.override { inherit (lixSet) nix-eval-jobs; };
         colmena = prev.colmena.override { inherit (lixSet) nix-eval-jobs; };
       }
