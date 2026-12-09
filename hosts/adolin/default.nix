@@ -5,8 +5,6 @@
     ../../profiles/dev.nix
   ];
 
-  nixpkgs.config.allowUnfree = true;
-
   home.packages = with pkgs; [
     uv
     ddrescue

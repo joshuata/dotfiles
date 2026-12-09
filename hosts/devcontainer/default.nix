@@ -1,3 +1,5 @@
+{ lib, ... }:
+
 {
   imports = [
     ../../profiles/base.nix
@@ -9,7 +11,7 @@
 
   programs = {
     vim = {
-      defaultEditor = false;
+      defaultEditor = lib.mkForce false;
     };
   };
 }
