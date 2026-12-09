@@ -14,9 +14,12 @@
     };
     atuin = {
       enable = true;
+      # Threads capture (AI agent sessions) requires the daemon.
+      daemon.enable = true;
       settings = {
         enter_accept = false;
         inline_height = 20;
+        threads.enabled = true;
       };
     };
     zsh = {
