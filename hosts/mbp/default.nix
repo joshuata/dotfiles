@@ -3,4 +3,6 @@
   imports = [ ./bambuddy.nix ];
 
   homebrew.importBrewfile = ./brewfile.rb;
+
+  nix.linux-builder.config.virtualisation.darwin-builder.memorySize = 8 * 1024;
 }

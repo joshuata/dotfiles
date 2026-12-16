@@ -25,6 +25,32 @@
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
     ];
     gc.automatic = true;
+
+    # NixOS VM registered as a remote builder, for building Linux configs
+    # (devcontainers) from macOS. Runs on Virtualization.framework (vz) and
+    # builds x86_64-linux through Rosetta, which must be installed on the host.
+    # The VM image is cached on cache.nixos.org; these sizes only change its
+    # darwin-side launch script.
+    linux-builder = {
+      enable = true;
+      package = pkgs.darwin.linux-builder-vz;
+      systems = [
+        "aarch64-linux"
+        "x86_64-linux"
+      ];
+      # Wipe the VM's store on each restart; results are copied back anyway.
+      ephemeral = true;
+      maxJobs = 4;
+      # Compressed swap in RAM: big Rust crates (e.g. mise at opt-level=3)
+      # otherwise get OOM-killed, since the VM has no swap. Changes the guest
+      # image, so it's built by the builder itself rather than fetched.
+      config.zramSwap.enable = true;
+      config.virtualisation = {
+        cores = 8;
+        # memorySize is set per host.
+        darwin-builder.diskSize = 64 * 1024;
+      };
+    };
   };
 
   # Nix tools built against Lix instead of upstream Nix. Overrides `prev`
