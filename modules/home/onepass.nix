@@ -15,7 +15,12 @@ in
 
   # Use the 1Password SSH agent for ssh itself and for anything that reads
   # SSH_AUTH_SOCK (ssh-add, agent forwarding, container socket mounts).
-  programs.ssh.settings."*".IdentityAgent = "\"${agentSock}\"";
+  programs.ssh = {
+    # Hosts from 1Password's SSH bookmarks, written by the app when enabled.
+    # Ordered last so config.local can override them.
+    includes = lib.mkAfter [ "~/.ssh/1Password/config" ];
+    settings."*".IdentityAgent = "\"${agentSock}\"";
+  };
   home.sessionVariables.SSH_AUTH_SOCK = agentSock;
 
   # Sign commits with the SSH key held in the 1Password app.
