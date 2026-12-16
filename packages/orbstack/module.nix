@@ -51,5 +51,9 @@ in
     home.file = lib.genAttrs (map (p: "${cfg.dockerConfigDir}/cli-plugins/${p}") plugins) (path: {
       source = "${cfg.package}/bin/${baseNameOf path}";
     });
+
+    # Defines the `orb` host. Only takes effect when programs.ssh is enabled;
+    # ordered last so the user's own includes can override it.
+    programs.ssh.includes = lib.mkAfter [ "~/.orbstack/ssh/config" ];
   };
 }

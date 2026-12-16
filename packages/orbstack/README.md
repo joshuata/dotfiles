@@ -13,6 +13,8 @@ imports = [ inputs.orbstack.homeManagerModules.default ];
 programs.orbstack.enable = true;
 ```
 
+If `programs.ssh` is enabled, the module also includes OrbStack's SSH config, so `ssh orb` works.
+
 OrbStack is unfree; allow it with `nixpkgs.config.allowUnfree = true` or `allowUnfreePredicate`.
 
 ### Options
