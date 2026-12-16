@@ -1,6 +1,7 @@
 {
   imports = [
     ./nix.nix
+    ./attic.nix
     ./home-manager.nix
     ./users.nix
     ./sudo.nix

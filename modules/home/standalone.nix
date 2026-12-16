@@ -3,6 +3,7 @@
 {
   imports = [
     ../shared/nix.nix
+    ./attic.nix
     ../shared/mise-overlay.nix
   ];
 
